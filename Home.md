@@ -69,14 +69,19 @@ The preferred project structure for Foundation uses Maven project object model (
 The OSS v1.1 SD API requires setting up a v1.1 Directory Server, as both sides must be compatible in their use of the OSS libraries and communications protocol. The current version of the [Foundation Services Node distribution|Foundation Core VM installation] includes the v1.1 Directory Services component. This mandates that *all* SD client code be integrated with the OSS v1.1 API.
 
 For a client project to use the Service Directory API *V1.1*, the SD API library is specified in the _dependency_ section of the project's `pom.xml` file:
-    `
-     <dependency>
-     <groupId>com.cisco.oss.foundation.directory</groupId>
-     <artifactId>sd-api</artifactId>
-     <version>1.1.0-x</version>
-     </dependency>
+
     
-    `
+     `<dependency>`
+
+     `<groupId>com.cisco.oss.foundation.directory</groupId>`
+
+     `<artifactId>sd-api</artifactId>`
+
+     `<version>1.1.0-x</version>`
+
+     `</dependency>`
+    
+   
 
 
 SD API V1.1 is compatible with *JDK6* or greater, to support legacy application integration. This version uses no features requiring support from a more modern Java version.  It is possible that at some point in the future, the OSS SD API release will require a more modern Java implementation, but there are is currently no roadmap requiring this change.
