@@ -130,7 +130,7 @@ In this case, the default address setting will map to the DN which resolves to t
 
 
 
- 3. A third way is to use the configuration features of Service Directory API to directly set properties for Directory Service IP or hostname (if it is resolvable), and/or the port number, in code:
+C. A third way is to use the configuration features of Service Directory API to directly set properties for Directory Service IP or hostname (if it is resolvable), and/or the port number, in code:
 
 
 `ServiceDirectory.getServiceDirectoryConfig().setProperty(`
