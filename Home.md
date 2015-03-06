@@ -68,16 +68,14 @@ The preferred project structure for Foundation uses Maven project object model (
 
 The OSS v1.1 SD API requires setting up a v1.1 Directory Server, as both sides must be compatible in their use of the OSS libraries and communications protocol. The current version of the [Foundation Services Node distribution|Foundation Core VM installation] includes the v1.1 Directory Services component. This mandates that *all* SD client code be integrated with the OSS v1.1 API.
 
-###SD API V1.1 or Later (Using the Open Source (OSS) SD API)
+For a client project to use the Service Directory API *V1.1*, the SD API library is specified in the _dependency_ section of the project's `pom.xml` file:
 
-For a client project to use the Service Directory API *V1.1*, the SD API library is specified in the _dependency_ section of the project's {{pom.xml}} file:
-{code}
-<dependency>
-<groupId>com.cisco.oss.foundation.directory</groupId>
-<artifactId>sd-api</artifactId>
-<version>1.1.0-3</version>
-</dependency>
-{code}
+`<dependency>`
+`<groupId>com.cisco.oss.foundation.directory</groupId>`
+`<artifactId>sd-api</artifactId>`
+`<version>1.1.0-x</version>`
+`</dependency>`
+
 
 SD API V1.1 is compatible with *JDK6* or greater, to support legacy application integration. This version uses no features requiring support from a more modern Java version.  It is possible that at some point in the future, the OSS SD API release will require a more modern Java implementation, but there are is currently no roadmap requiring this change.
 
@@ -89,12 +87,12 @@ The following Maven repository for the SD snapshot should be put into your own s
 The release version of the SD API can be found at:
 [http://repo1.maven.org/maven2/com/cisco/oss/foundation/]
 
-{note}
 
-For the Ant project, the dependency tar ball&nbsp; (sd-api-\{version\}.tar.gz) can be downloaded from the following link:
+
+For the Ant project, the dependency tar ball (sd-api-<version>.tar.gz) can be downloaded from the following link:
 
 [http://repo1.maven.org/maven2/com/cisco/oss/foundation/directory/sd-api/]
-{note}
+
 
 
 ###API Use Cases
@@ -112,7 +110,7 @@ If DirectoryServer is using the default port value, then you only need to insure
 
 There are three ways the configuration settings can be made to work for your environment:
 
-1. Define a host alias `vcsdirsvc` to resolve to the IP where the Directory Service runs. Some production deployments will probably use a DNS (especially where HA Directory Server clusters are fronted by a load balancer exposing a virtual IP). This can also be accomplished by defining the host alias in the /etc/hosts file with the DIR-SVC-IP value, by adding a line like this:
+ a. Define a host alias `vcsdirsvc` to resolve to the IP where the Directory Service runs. Some production deployments will probably use a DNS (especially where HA Directory Server clusters are fronted by a load balancer exposing a virtual IP). This can also be accomplished by defining the host alias in the /etc/hosts file with the DIR-SVC-IP value, by adding a line like this:
 
 
 `DIR-SVC-IP  vcsdirsvc`
@@ -120,14 +118,14 @@ There are three ways the configuration settings can be made to work for your env
 
 In this case, the default address setting will map to the DN which resolves to the desired IP.
 
-2. Another way is to add a file named config.properties in your Java classpath (or found using a path which can be specified to the API - see API javadoc for details). This needs to have (at least) these lines:
+ b. Another way is to add a file named config.properties in your Java classpath (or found using a path which can be specified to the API - see API javadoc for details). This needs to have (at least) these lines:
 
 `server.fqdn=SERVER-IP-OR-HOSTNAME`
 `server.port=SERVER-PORT`
 
 
 
-3. A third way is to use the configuration features of Service Directory API to directly set properties for Directory Service IP or hostname (if it is resolvable), and/or the port number, in code:
+ 3. A third way is to use the configuration features of Service Directory API to directly set properties for Directory Service IP or hostname (if it is resolvable), and/or the port number, in code:
 
 
 `ServiceDirectory.getServiceDirectoryConfig().setProperty(`
@@ -139,64 +137,89 @@ In this case, the default address setting will map to the DN which resolves to t
 
 The only real advantage of this approach is that your application will now control where the values for SERVER-IP-OR-HOSTNAME and SERVER-PORT come from (i.e. your own property definitions).
 
-Note: A static shutdown() method is provide for the ServiceDirectory class. If ServiceDirectory.shutdown() is called, the SD API will be completely shut down. A user application needs to restart the JVM to reload the ServiceDirectory class.
+Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. If `ServiceDirectory.shutdown()` is called, the SD API will be completely shut down. A user application needs to restart the JVM to reload the `ServiceDirectory` class.
 
 
 
 #### 1. Service registration
 
 `// Get a RegistrationManager instance from ServiceDirectory.`
+
 `// The ServiceDirectory will load a default ServiceDirectoryConfig and instantialize a RegistrationManager instance.`
+
 `RegistrationManager registrationManager = ServiceDirectory.getRegistrationManager();`
 
 `// The name of the service`
+
 `String serviceName = "odrm-setupsession";`
 
 `// The address is the public ip address or the host name of the machine which runs the service.`
+
 `String address = "10.10.35.7";`
 
 `// The port of the service.`
+
 `String port = "8090";`
 
 `// Construct the service instance. serviceName and providerId together uniquely identify a service instance where providerId is defined as "address-port".`
+
 `ProvidedServiceInstance instance = new ProvidedServiceInstance(serviceName, address, port);`
 
 `// Setting the service instance URI. URI is defined as tcp://address:port for the TCP end point`
+
 `instance.setUri("http://odrm.cisco.net:8090/ndvr/setupsession");`
 
 `// Setting the service instance metadata`
+
 `Map<String, String> meta = new HashMap<String, String>();`
+
 `meta.put("version", "2.5.0");`
+
 `meta.put("datacenter", "datacenter1");`
+
 `meta.put("region", "east");`
+
 `instance.setMetadata(meta);`
 
 `// By default, the instance status is DOWN`
+
 `instance.setStatus(OperationalStatus.UP);`
 
-`// healthCallback is optional, leave it to be null when registering, if the service should not be monitored, e.g. the`
-`// provider is acting as a proxy, or otherwise chooses not to be monitored.`
+`// healthCallback is optional, leave it to be null when registering, if the service should not be monitored, 
+
+`//e.g. the provider is acting as a proxy, or otherwise chooses not to be monitored.`
+
 `ServiceInstanceHealth healthCallback = new ServiceInstanceHealth(`
+
     `public boolean isHealthy(){`
+
         `// implementation, skip here.`
+
     `}`
+
 `);`
 
 `registrationManager.registerService(instance, healthCallback);`
 
 
-`// Update the OperationalStatus of the instance to DOWN, this instance will be removed from the ServiceInstance lookup.`
+`// Update the OperationalStatus of the instance to DOWN, this instance will be removed from lookup.`
+
 `registrationManager.updateServiceOperationalStatus(serviceName, instance.getProviderId(), OperationalStatus.DOWN);`
 
 
 `// Update the instance: OperationalStatus to UP, and the "version" metadata to "2.5.1"`
+
 `instance.setStatus(OperationalStatus.UP);`
+
 `instance.getMetadata().put("version", "2.5.1");`
+
 `instance.getMetadata().put("datacenter", "dc01");`
+
 `registrationManager.updateService(instance);`
 
 
 `// Unregister the instance.`
+
 `registrationManager.unregisterService(serviceName, instance.getProviderId());`
 
 
@@ -204,32 +227,39 @@ Note: A static shutdown() method is provide for the ServiceDirectory class. If S
 ####2. Service lookup
 
 `// Get the LookupManager from ServiceDirectory.`
+
 `LookupManager lookupManager = ServiceDirectory.getLookupManager();`
 
 `String serviceName = "odrm-setupsession";`
 
-`// Simple service lookup, an available service instance is returned via Round-Robin policy from the list of the ServiceInstances`
+`// Simple service lookup, an available service instance is returned via Round-Robin policy`
+
+`// from the list of the ServiceInstances`
+
 `ServiceInstance serviceInstance1 = lookupManager.lookupInstance(serviceName);`
 
 `// Get service endpoint uri`
+
 `String uri = instance.getUri();`
 
 
 `// Look up all ServiceInstances of the Service.`
+
 `List<ServiceInstance> allServiceInstances = lookupManager.getInstances(serviceName);`
 
 
-`/**`
- `* Query ServiceInstance, i.e. filtering the ServiceInstance via some query criteria on the service metadata.`
- `* Here is an example on how to query the ServiceInstance by a certain version.`
- `*/`
+`// Query ServiceInstance, i.e. filtering the ServiceInstance via some query criteria on the service metadata.`
+
+`//Here is an example on how to query the ServiceInstance by a certain version.`
 
 `ServiceInstanceQuery query = new ServiceInstanceQuery().getEqualQueryCriterion("version", "1.0").getEqualQueryCriterion("datacenter", "dc01");`
 
 `// Add a EqualQueryCriterion, it returns an available ServiceInstance which has the version equals to 1.0.`
+
 `ServiceInstance versionedServiceInstance = lookupManager.queryInstance(serviceName, query);`
 
 `// Query all ServiceInstances which have the version equals to 1.0.`
+
 `List<ServiceInstance> queryedServiceInstances = lookupManager.queryInstances(serviceName, query);`
 
 
