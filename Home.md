@@ -190,7 +190,7 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
 
 `instance.setStatus(OperationalStatus.UP);`
 
-`// healthCallback is optional, leave it to be null when registering, if the service should not be monitored, 
+`// healthCallback is optional, leave it to be null when registering, if the service should not be monitored, `
 
 `//e.g. the provider is acting as a proxy, or otherwise chooses not to be monitored.`
 
