@@ -85,15 +85,11 @@ SD API V1.1 is compatible with *JDK6* or greater, to support legacy application 
 
 
 The following Maven repository for the SD snapshot should be put into your own settings.xml file.
+https://oss.sonatype.org/content/repositories/snapshots/com/cisco/oss/foundation
 
-[https://oss.sonatype.org/content/repositories/snapshots/com/cisco/oss/foundation]
+The release version of the SD API can be found [here](http://repo1.maven.org/maven2/com/cisco/oss/foundation/).
 
-The release version of the SD API can be found at:
-[http://repo1.maven.org/maven2/com/cisco/oss/foundation/]
-
-
-
-For the Ant project, the dependency tar ball (sd-api-_version_.tar.gz) can be downloaded [here](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.cisco.oss.foundation.directory%22%20AND%20a%3A%22sd-api%22).
+For the Ant project, the SD API including its dependency libraries tar ball (sd-api-_version_.tar.gz) can be downloaded [here](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.cisco.oss.foundation.directory%22%20AND%20a%3A%22sd-api%22).
 
 
 
@@ -193,11 +189,11 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
 
 `ServiceInstanceHealth healthCallback = new ServiceInstanceHealth(`
 
-    `public boolean isHealthy(){`
+`    public boolean isHealthy(){`
 
-        `// implementation, skip here.`
+`    // implementation, skip here.`
 
-    `}`
+`    }`
 
 `);`
 
