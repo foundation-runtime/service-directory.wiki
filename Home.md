@@ -33,8 +33,6 @@ A library component of the Service Directory facility, providing means for a cli
 
 Beyond providing a convenient, callable interface hiding the details of the communications protocols between client and Directory Server, the API includes a performance-boosting service cache (for highly efficient lookups by consumers), and an efficient heartbeat mechanism for monitoring the availability of provided services. A `ServiceDirectory` class (static usage, only) provides the entry point for using the features of the Service Directory API, including: configuration, getting references to the functional interfaces for the main Service Directory client roles, and resetting the API (for unit testing).
 
-Currently this there are two library implementations:  Java and C. Below, the Java API will be discussed. Documentation for the C API, which provides similar features but have different naming conventions, is available elsewhere.
-
 ####Service Instance
 
 A Service Instance is a representation of a named Service Endpoint owned by a Service Provider.  It is represented in the API by the class `ServiceInstance`. ServiceInstance has the name, instance id, URI and metadata info. Principally, once having looked up a Service and retrieving a specific ServiceInstance, the client acting as Service Consumer would use the URI to invoke the function supplied at the specific endpoint of that instance.
@@ -95,9 +93,7 @@ The release version of the SD API can be found at:
 
 
 
-For the Ant project, the dependency tar ball (sd-api-<version>.tar.gz) can be downloaded from the following link:
-
-[http://repo1.maven.org/maven2/com/cisco/oss/foundation/directory/sd-api/]
+For the Ant project, the dependency tar ball (sd-api-_version_.tar.gz) can be downloaded [here](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.cisco.oss.foundation.directory%22%20AND%20a%3A%22sd-api%22).
 
 
 
