@@ -65,9 +65,7 @@ It is convenient for application unit testing to not require full-blown integrat
 
 The preferred project structure for Foundation uses Maven project object model (POM) files to specify how to build and package a project.
 
-The OSS v1.1 SD API requires setting up a v1.1 Directory Server, as both sides must be compatible in their use of the OSS libraries and communications protocol. The current version of the [Foundation Services Node distribution|Foundation Core VM installation] includes the v1.1 Directory Services component. This mandates that *all* SD client code be integrated with the OSS v1.1 API.
-
-For a client project to use the Service Directory API *V1.1*, the SD API library is specified in the _dependency_ section of the project's `pom.xml` file:
+The OSS v1.x SD API requires setting up a v1.x Directory Server. For a client project to use the Service Directory API *V1.x*, the SD API library is specified in the _dependency_ section of the project's `pom.xml` file:
 
 `<dependency>`
 
@@ -75,20 +73,20 @@ For a client project to use the Service Directory API *V1.1*, the SD API library
 
 `<artifactId>sd-api</artifactId>`
 
-`<version>1.1.0-x</version>`
+`<version>1.x.x-x</version>`
 
 `</dependency>`
     
 
 
-SD API V1.1 is compatible with *JDK6* or greater, to support legacy application integration. This version uses no features requiring support from a more modern Java version.  It is possible that at some point in the future, the OSS SD API release will require a more modern Java implementation, but there are is currently no roadmap requiring this change.
+SD API V1.1 is compatible with *JDK6* or greater, to support legacy application integration. This version uses no features requiring support from a more modern Java version.  SD API V1.2 is compatible with *JDK7*. 
 
 
 The following Maven repository for the SD snapshot should be put into your own settings.xml file.
 
 https://oss.sonatype.org/content/repositories/snapshots/com/cisco/oss/foundation
 
-The release version of the SD API can be found [here](http://repo1.maven.org/maven2/com/cisco/oss/foundation/).
+The release versions of the SD API can be found [here](http://repo1.maven.org/maven2/com/cisco/oss/foundation/).
 
 For the Ant project, the SD API including its dependency libraries tar ball (sd-api-_version_.tar.gz) can be downloaded [here](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.cisco.oss.foundation.directory%22%20AND%20a%3A%22sd-api%22).
 
