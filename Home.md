@@ -85,6 +85,7 @@ SD API V1.1 is compatible with *JDK6* or greater, to support legacy application 
 
 
 The following Maven repository for the SD snapshot should be put into your own settings.xml file.
+
 https://oss.sonatype.org/content/repositories/snapshots/com/cisco/oss/foundation
 
 The release version of the SD API can be found [here](http://repo1.maven.org/maven2/com/cisco/oss/foundation/).
