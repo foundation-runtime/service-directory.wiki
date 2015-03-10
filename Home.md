@@ -2,7 +2,7 @@
 
 A Service Directory facility is an essential requirement of a Service Oriented Architecture (SOA).  It provides the basis for a _Service Provider_ to register its _Service Endpoints_ such that the attributes required to communicate with the endpoints can be discovered by a _Service Consumer_ which needs to use the service:
 
-![Service Directory Overview](../images/ServiceDirectoryOverview.jpg)
+![Service Directory Overview](../../images/ServiceDirectoryOverview.jpg)
 
 ###Service Directory Concepts
 
