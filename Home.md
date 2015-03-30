@@ -189,9 +189,8 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
 `ServiceInstanceHealth healthCallback = new ServiceInstanceHealth(`
 
 `    public boolean isHealthy(){`
-
 `    // implementation, skip here.`
-
+`    return true;`
 `    }`
 
 `);`
