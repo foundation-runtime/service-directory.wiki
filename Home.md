@@ -73,7 +73,7 @@ The OSS v1.x SD API requires setting up a v1.x Directory Server. For a client pr
 
 `<artifactId>sd-api</artifactId>`
 
-`<version>1.x.x-x</version>`
+`<version>1.1.0-6</version>`
 
 `</dependency>`
     
