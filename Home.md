@@ -67,17 +67,11 @@ The preferred project structure for Foundation uses Maven project object model (
 
 The OSS v1.x SD API requires setting up a v1.x Directory Server. For a client project to use the Service Directory API *V1.x*, the SD API library is specified in the _dependency_ section of the project's `pom.xml` file:
 
-`<dependency>`
-
-`<groupId>com.cisco.oss.foundation.directory</groupId>`
-
-`<artifactId>sd-api</artifactId>`
-
-`<version>1.1.0-6</version>`
-
-`</dependency>`
-    
-
+    <dependency>
+        <groupId>com.cisco.oss.foundation.directory</groupId>
+        <artifactId>sd-api</artifactId>
+        <version>1.1.0-6</version>
+    </dependency>
 
 SD API V1.1 is compatible with *JDK6* or greater, to support legacy application integration. This version uses no features requiring support from a more modern Java version.  SD API V1.2 is compatible with *JDK7*. 
 
@@ -88,7 +82,7 @@ https://oss.sonatype.org/content/repositories/snapshots/com/cisco/oss/foundation
 
 The release versions of the SD API can be found [here](http://repo1.maven.org/maven2/com/cisco/oss/foundation/).
 
-For the Ant project, the SD API including its dependency libraries tar ball (sd-api-_version_.tar.gz) can be downloaded [here](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.cisco.oss.foundation.directory%22%20AND%20a%3A%22sd-api%22).
+If you are using Ant for your projects, you can download the SD API jars with dependency libraries as a tar ball (sd-api-_version_.tar.gz):  [from here](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.cisco.oss.foundation.directory%22%20AND%20a%3A%22sd-api%22).
 
 
 
