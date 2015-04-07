@@ -177,11 +177,12 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
 
     registrationManager.registerService(instance, healthCallback);    
 
-    // Update the OperationalStatus of the instance to DOWN, this instance will be removed from lookup.    
+    // Update the OperationalStatus of the instance to DOWN, 
+    // DOWN instance will be removed from lookup.    
     registrationManager.updateServiceOperationalStatus(serviceName, 
-                                                   instance.getProviderId(), OperationalStatus.DOWN);    
+                      instance.getProviderId(), OperationalStatus.DOWN);    
 
-    // Update the instance: OperationalStatus to UP, and the "version" metadata to "2.5.1"    
+    // Update the instance: OperationalStatus to UP, and the "version" to "2.5.1"    
     instance.setStatus(OperationalStatus.UP);    
     instance.getMetadata().put("version", "2.5.1");    
     instance.getMetadata().put("datacenter", "dc01");    
@@ -198,8 +199,8 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
 
     String serviceName = "odrm-setupsession";    
 
-    // Simple service lookup, an available service instance is returned via Round-Robin policy    
-    // from the list of the ServiceInstances    
+    // Simple service lookup, an available service instance is returned via Round-Robin
+    // policy from the list of the ServiceInstances    
     ServiceInstance serviceInstance1 = lookupManager.lookupInstance(serviceName);    
 
     // Get service endpoint uri    
@@ -208,15 +209,16 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
     // Look up all ServiceInstances of the Service.    
     List<ServiceInstance> allServiceInstances = lookupManager.getInstances(serviceName);    
 
-    // Query ServiceInstance, i.e. filtering the ServiceInstance via some query criteria on the service 
-    // metadata. Here is an example on how to query the ServiceInstance by a certain version.    
-    ServiceInstanceQuery query = new ServiceInstanceQuery().getEqualQueryCriterion("version", 
-                                          "1.0").getEqualQueryCriterion("datacenter", "dc01");    
+    // Query ServiceInstance, i.e. filtering the ServiceInstance via some query criteria 
+    // on the service metadata. 
+    ServiceInstanceQuery query = new ServiceInstanceQuery()
+                                  .getEqualQueryCriterion("version", "1.0")
+                                  .getEqualQueryCriterion("datacenter", "dc01");    
 
-    // Add a EqualQueryCriterion, it returns an available ServiceInstance which has the version equals to 1.0.    
+    // Returns an available ServiceInstance which matches the query criteria.    
     ServiceInstance versionedServiceInstance = lookupManager.queryInstance(serviceName, query);    
 
-    // Query all ServiceInstances which have the version equals to 1.0.    
+    // Query all ServiceInstances which match the query criteria.   
     List<ServiceInstance> queryedServiceInstances = lookupManager.queryInstances(serviceName, query);    
 
 
