@@ -134,83 +134,58 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
 #### 1. Service registration
 
     // Get a RegistrationManager instance from ServiceDirectory.    
-
     // The ServiceDirectory will load a default ServiceDirectoryConfig and instantialize a RegistrationManager instance.    
-
     RegistrationManager registrationManager = ServiceDirectory.getRegistrationManager();    
 
     // The name of the service    
-
     String serviceName = "odrm-setupsession";    
 
     // The address is the public ip address or the host name of the machine which runs the service.    
-
     String address = "10.10.35.7";    
 
     // The port of the service.    
-
     String port = "8090";    
 
-    // Construct the service instance. serviceName and providerId together uniquely identify a service instance where providerId is defined as "address-port".    
-
+    // Construct the service instance. serviceName and providerId together uniquely identify a service instance  
+    // where providerId is defined as "address-port".    
     ProvidedServiceInstance instance = new ProvidedServiceInstance(serviceName, address, port);    
 
     // Setting the service instance URI. URI is defined as tcp://address:port for the TCP end point    
-
     instance.setUri("http://odrm.cisco.net:8090/ndvr/setupsession");    
 
     // Setting the service instance metadata    
-
     Map<String, String> meta = new HashMap<String, String>();    
-
     meta.put("version", "2.5.0");    
-
     meta.put("datacenter", "datacenter1");    
-
     meta.put("region", "east");    
-
     instance.setMetadata(meta);    
 
     // By default, the instance status is DOWN    
-
     instance.setStatus(OperationalStatus.UP);    
 
-    // healthCallback is optional, leave it to be null when registering, if the service should not be monitored,     
-
-    //e.g. the provider is acting as a proxy, or otherwise chooses not to be monitored.    
-
+    // healthCallback is optional, leave it to be null when registering, if the service should not be 
+    // monitored, e.g. the provider is acting as a proxy, or otherwise chooses not to be monitored.    
     ServiceInstanceHealth healthCallback = new ServiceInstanceHealth(    
-
         public boolean isHealthy(){    
         // implementation, skip here.    
         return true;    
         }    
-
     );    
 
     registrationManager.registerService(instance, healthCallback);    
 
-
     // Update the OperationalStatus of the instance to DOWN, this instance will be removed from lookup.    
-
-    registrationManager.updateServiceOperationalStatus(serviceName, instance.getProviderId(), OperationalStatus.DOWN);    
-
+    registrationManager.updateServiceOperationalStatus(serviceName, 
+                                                   instance.getProviderId(), OperationalStatus.DOWN);    
 
     // Update the instance: OperationalStatus to UP, and the "version" metadata to "2.5.1"    
-
     instance.setStatus(OperationalStatus.UP);    
-
     instance.getMetadata().put("version", "2.5.1");    
-
     instance.getMetadata().put("datacenter", "dc01");    
-
     registrationManager.updateService(instance);    
 
-
     // Unregister the instance.    
-
     registrationManager.unregisterService(serviceName, instance.getProviderId());    
-
 
 
 ####2. Service lookup
