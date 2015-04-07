@@ -188,44 +188,33 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
     registrationManager.unregisterService(serviceName, instance.getProviderId());    
 
 
-####2. Service lookup
+####2. Service Lookup
 
-`// Get the LookupManager from ServiceDirectory.`
+    // Get the LookupManager from ServiceDirectory.    
+    LookupManager lookupManager = ServiceDirectory.getLookupManager();    
 
-`LookupManager lookupManager = ServiceDirectory.getLookupManager();`
+    String serviceName = "odrm-setupsession";    
 
-`String serviceName = "odrm-setupsession";`
+    // Simple service lookup, an available service instance is returned via Round-Robin policy    
+    // from the list of the ServiceInstances    
+    ServiceInstance serviceInstance1 = lookupManager.lookupInstance(serviceName);    
 
-`// Simple service lookup, an available service instance is returned via Round-Robin policy`
+    // Get service endpoint uri    
+    String uri = instance.getUri();    
 
-`// from the list of the ServiceInstances`
+    // Look up all ServiceInstances of the Service.    
+    List<ServiceInstance> allServiceInstances = lookupManager.getInstances(serviceName);    
 
-`ServiceInstance serviceInstance1 = lookupManager.lookupInstance(serviceName);`
+    // Query ServiceInstance, i.e. filtering the ServiceInstance via some query criteria on the service 
+    // metadata. Here is an example on how to query the ServiceInstance by a certain version.    
+    ServiceInstanceQuery query = new ServiceInstanceQuery().getEqualQueryCriterion("version", 
+                                          "1.0").getEqualQueryCriterion("datacenter", "dc01");    
 
-`// Get service endpoint uri`
+    // Add a EqualQueryCriterion, it returns an available ServiceInstance which has the version equals to 1.0.    
+    ServiceInstance versionedServiceInstance = lookupManager.queryInstance(serviceName, query);    
 
-`String uri = instance.getUri();`
-
-
-`// Look up all ServiceInstances of the Service.`
-
-`List<ServiceInstance> allServiceInstances = lookupManager.getInstances(serviceName);`
-
-
-`// Query ServiceInstance, i.e. filtering the ServiceInstance via some query criteria on the service metadata.`
-
-`//Here is an example on how to query the ServiceInstance by a certain version.`
-
-`ServiceInstanceQuery query = new ServiceInstanceQuery().getEqualQueryCriterion("version", "1.0").getEqualQueryCriterion("datacenter", "dc01");`
-
-`// Add a EqualQueryCriterion, it returns an available ServiceInstance which has the version equals to 1.0.`
-
-`ServiceInstance versionedServiceInstance = lookupManager.queryInstance(serviceName, query);`
-
-`// Query all ServiceInstances which have the version equals to 1.0.`
-
-`List<ServiceInstance> queryedServiceInstances = lookupManager.queryInstances(serviceName, query);`
-
+    // Query all ServiceInstances which have the version equals to 1.0.    
+    List<ServiceInstance> queryedServiceInstances = lookupManager.queryInstances(serviceName, query);    
 
 
 #### 3. Using the Unit Test framework
@@ -249,19 +238,20 @@ The SD Client API uses a factory class (implementation of {{ServiceDirectoryMana
 One is provided for you. `TestServiceDirectoryManagerFactory` will construct and initialize `DefaultTestServiceDirectoryManager`, providing an out-of-the-box unit test capability for you. The example below shows how to use this.
 
 
-`// (re)initialize the unit test framework using the TestServiceDirectoryManagerFactory.`
-`ServiceDirectory.reinitServiceDirectoryManagerFactory(new TestServiceDirectoryManagerFactory());`
+    // (re)initialize the unit test framework using the TestServiceDirectoryManagerFactory.    
+    ServiceDirectory.reinitServiceDirectoryManagerFactory(new TestServiceDirectoryManagerFactory());    
 
-`// Set some configuration properties for testing - e.g. use a shorter cache sync interval`
-`ServiceDirectory.getServiceDirectoryConfig().setProperty(`
-	`"cache.sync.interval", "1");`
+    // Set some configuration properties for testing - e.g. use a shorter cache sync interval    
+    ServiceDirectory.getServiceDirectoryConfig().setProperty(    
+        "cache.sync.interval", "1");    
 
-`// Perform registration or lookup`
-`RegistrationManager registrationManager = ServiceDirectory.getRegistrationManager();`
-`// Register some service, omitted`
+    // Perform registration    
+    RegistrationManager registrationManager = ServiceDirectory.getRegistrationManager();    
+    // Register some service, omitted    
 
-`LookupManager lookupManager = ServiceDirectory.getLookupManager();`
-`// Look up some service, omitted`
+    // Perform lookup
+    LookupManager lookupManager = ServiceDirectory.getLookupManager();    
+    // Look up some service, omitted    
 
 
 Each time you call `ServiceDirectory.reinitServiceDirectoryManagerFactory(...)`, the any currently in use client API implementation classes will be released, and a new `DefaultTestServiceDirectoryManager` constructed and initialized. This allows episodic, clean, unit tests.
@@ -276,8 +266,8 @@ This is possible by extending `DefaultTestServiceDirectoryManager`. E.g. you mig
 Either way, you force the use of your enhanced `DefaultTestServiceDirecoryManager` by passing a reference to your constructed instance, to the alternative  constructor of `TestServiceDirectoryManagerFactory`. E.g.
 
 
-`// Create the customized test manager instance (override of DefaultTestServiceDirectoryManager)`
-`DefaultServiceDirectoryManager myTestManager = new MyServiceDirectoryTestManager( /* any additional args */ );`
+    // Create the customized test manager instance (override of DefaultTestServiceDirectoryManager)
+    DefaultServiceDirectoryManager myTestManager = new MyServiceDirectoryTestManager( /* any additional args */ );
 
-`// (re)initialize the unit test framework, forcing TestServiceDirectoryManagerFactory to use your enhanced manager`
-`ServiceDirectory.reinitServiceDirectoryManagerFactory(new TestServiceDirectoryManagerFactory(myTestManager));`
+    // (re)initialize the unit test framework, forcing TestServiceDirectoryManagerFactory to use your manager
+    ServiceDirectory.reinitServiceDirectoryManagerFactory(new TestServiceDirectoryManagerFactory(myTestManager));
