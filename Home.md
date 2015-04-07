@@ -119,8 +119,10 @@ In this case, the default address setting will map to the DN which resolves to t
 C. A third way is to use the configuration features of Service Directory API to directly set properties for Directory Service IP or hostname (if it is resolvable), and/or the port number, in code:
 
 
-    ServiceDirectory.getServiceDirectoryConfig().setProperty(DirectoryServiceClient.SD_API_SD_SERVER_FQDN_PROPERTY, "SERVER-IP-OR-HOSTNAME");
-    ServiceDirectory.getServiceDirectoryConfig().setProperty(DirectoryServiceClient.SD_API_SD_SERVER_PORT_PROPERTY, SERVER-PORT);
+    ServiceDirectory.getServiceDirectoryConfig().setProperty(
+        DirectoryServiceClient.SD_API_SD_SERVER_FQDN_PROPERTY, "SERVER-IP-OR-HOSTNAME");
+    ServiceDirectory.getServiceDirectoryConfig().setProperty(
+        DirectoryServiceClient.SD_API_SD_SERVER_PORT_PROPERTY, SERVER-PORT);
 
 
 The only real advantage of this approach is that your application will now control where the values for SERVER-IP-OR-HOSTNAME and SERVER-PORT come from (i.e. your own property definitions).
