@@ -209,8 +209,7 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
     // Look up all ServiceInstances of the Service.    
     List<ServiceInstance> allServiceInstances = lookupManager.getInstances(serviceName);    
 
-    // Query ServiceInstance, i.e. filtering the ServiceInstance via some query criteria 
-    // on the service metadata. 
+    // Filtering the ServiceInstance via some query criteria on the metadata. 
     ServiceInstanceQuery query = new ServiceInstanceQuery()
                                   .getEqualQueryCriterion("version", "1.0")
                                   .getEqualQueryCriterion("datacenter", "dc01");    
