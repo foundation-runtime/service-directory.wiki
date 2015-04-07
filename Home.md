@@ -134,20 +134,21 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
 #### 1. Service registration
 
     // Get a RegistrationManager instance from ServiceDirectory.    
-    // The ServiceDirectory will load a default ServiceDirectoryConfig and instantialize a RegistrationManager instance.    
+    // The ServiceDirectory will load a default ServiceDirectoryConfig and 
+    // instantialize a RegistrationManager instance.    
     RegistrationManager registrationManager = ServiceDirectory.getRegistrationManager();    
 
     // The name of the service    
     String serviceName = "odrm-setupsession";    
 
-    // The address is the public ip address or the host name of the machine which runs the service.    
+    // IP address or the fully qualified host name of the machine which runs the service.    
     String address = "10.10.35.7";    
 
     // The port of the service.    
     String port = "8090";    
 
-    // Construct the service instance. serviceName and providerId together uniquely identify a service instance  
-    // where providerId is defined as "address-port".    
+    // Construct the service instance. serviceName and providerId together uniquely identify 
+    // a service instance. providerId is defined as "address-port".    
     ProvidedServiceInstance instance = new ProvidedServiceInstance(serviceName, address, port);    
 
     // Setting the service instance URI. URI is defined as tcp://address:port for the TCP end point    
