@@ -111,8 +111,8 @@ In this case, the default address setting will map to the DN which resolves to t
 
  b. Another way is to add a file named config.properties in your Java classpath (or found using a path which can be specified to the API - see API javadoc for details). This needs to have (at least) these lines:
 
-`server.fqdn=SERVER-IP-OR-HOSTNAME`
-`server.port=SERVER-PORT`
+    server.fqdn=SERVER-IP-OR-HOSTNAME
+    server.port=SERVER-PORT
 
 
 
