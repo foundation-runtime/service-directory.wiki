@@ -141,17 +141,19 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
     // The name of the service    
     String serviceName = "odrm-setupsession";    
 
-    // IP address or the fully qualified host name of the machine which runs the service.    
+    // IP or the fully qualified host name of the machine which runs the service.    
     String address = "10.10.35.7";    
 
     // The port of the service.    
     String port = "8090";    
 
-    // Construct the service instance. serviceName and providerId together uniquely identify 
-    // a service instance. providerId is defined as "address-port".    
-    ProvidedServiceInstance instance = new ProvidedServiceInstance(serviceName, address, port);    
+    // Construct the service instance. serviceName and providerId together uniquely 
+    // identify a service instance. providerId is defined as "address-port".    
+    ProvidedServiceInstance instance = new ProvidedServiceInstance(serviceName, 
+                                                             address, port);    
 
-    // Setting the service instance URI. URI is defined as tcp://address:port for the TCP end point    
+    // Setting the service instance URI. 
+    // URI is defined as tcp://address:port for the TCP end point    
     instance.setUri("http://odrm.cisco.net:8090/ndvr/setupsession");    
 
     // Setting the service instance metadata    
@@ -164,8 +166,8 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
     // By default, the instance status is DOWN    
     instance.setStatus(OperationalStatus.UP);    
 
-    // healthCallback is optional, leave it to be null when registering, if the service should not be 
-    // monitored, e.g. the provider is acting as a proxy, or otherwise chooses not to be monitored.    
+    // healthCallback is optional, leave it to be null when registering, 
+    // if the service should not be monitored, e.g. the provider is acting as a proxy.
     ServiceInstanceHealth healthCallback = new ServiceInstanceHealth(    
         public boolean isHealthy(){    
         // implementation, skip here.    
