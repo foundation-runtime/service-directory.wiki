@@ -220,8 +220,30 @@ Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. 
     // Query all ServiceInstances which match the query criteria.   
     List<ServiceInstance> queryedServiceInstances = lookupManager.queryInstances(serviceName, query);    
 
+#### 3. Service Change Callback
+    private NotificationHandler sdCallback = new NotificationHandler () {
+        // when instance is available
+        public void serviceInstanceAvailable(ServiceInstance service) {
+            // add your handler
+        }
+        // when instance is unavailable
+        public void serviceInstanceUnavailable(ServiceInstance service) {
+            // add your handler 
+        }
+        // when there exist metadata changes 
+        public void serviceInstanceChange(ServiceInstance service) {
+            // add your handler
+        }   
+    };
+    
+    public void addNotify() throws ServiceException {
+        // Add callback 
+        LookupManager lookupManager = ServiceDirectory.getLookupManager();
+        lookupManager.addNotificationHandler(serviceName, sdCallback);  
+    }
+ 
 
-#### 3. Using the Unit Test framework
+#### 4. Using the Unit Test framework
 
 
 the application can cause the API to use an alternate manager factory implementation, , before otherwise using the API. This will force the API to use an in-memory registration facility. It is also possible for the application's unit tests to extend the default test manager (or provide a wholly different test manager).
