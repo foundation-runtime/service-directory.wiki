@@ -70,7 +70,7 @@ The OSS v1.x SD API requires setting up a v1.x Directory Server. For a client pr
     <dependency>
         <groupId>com.cisco.oss.foundation.directory</groupId>
         <artifactId>sd-api</artifactId>
-        <version>1.1.0-6</version>
+        <version>1.1.0-10</version>
     </dependency>
 
 SD API V1.1 is compatible with *JDK6* or greater, to support legacy application integration. This version uses no features requiring support from a more modern Java version.  SD API V1.2 is compatible with *JDK7*. 
