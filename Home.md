@@ -70,10 +70,10 @@ The OSS v1.x SD API requires setting up a v1.x Directory Server. For a client pr
     <dependency>
         <groupId>com.cisco.oss.foundation.directory</groupId>
         <artifactId>sd-api</artifactId>
-        <version>1.1.0-10</version>
+        <version>1.2.0-0</version>
     </dependency>
 
-SD API V1.1 is compatible with *JDK6* or greater, to support legacy application integration. This version uses no features requiring support from a more modern Java version.  SD API V1.2 is compatible with *JDK7*. 
+SD API V1.1 is compatible with *JDK6* or greater, to support legacy application integration. This version uses no features requiring support from a more modern Java version. The latest stable release of V1.1 is 1.1.0-10. SD API V1.2 is compatible with *JDK7*. 
 
 
 The following Maven repository for the SD snapshot should be put into your own settings.xml file.
@@ -93,9 +93,9 @@ If you are using Ant for your projects, you can download the SD API jars with de
 Before using the Service Directory API to connect to the directory server, the API needs to be informed of the location of the Directory Service. Two main configuration settings are used to communicate this to the API:
 
 
-The server address: `DirectoryServiceClient.SD_API_SD_SERVER_FQDN_PROPERTY`, which has default value `vcsdirsvc`.
+The server address: `DirectoryServiceRestfulClient.SD_API_SD_SERVER_FQDN_PROPERTY`, which has default value `vcsdirsvc`.
 
-The server port: `DirectoryServiceClient.SD_API_SD_SERVER_PORT_PROPERTY`, which has default value `2013`.
+The server port: `DirectoryServiceRestfulClient.SD_API_SD_SERVER_PORT_PROPERTY`, which has default value `2013`.
 
 If DirectoryServer is using the default port value, then you only need to insure the server address (first property above) works for your environment.
 
@@ -111,8 +111,8 @@ In this case, the default address setting will map to the DN which resolves to t
 
  b. Another way is to add a file named config.properties in your Java classpath (or found using a path which can be specified to the API - see API javadoc for details). This needs to have (at least) these lines:
 
-    server.fqdn=SERVER-IP-OR-HOSTNAME
-    server.port=SERVER-PORT
+    com.cisco.oss.foundation.directory.server.fqdn=SERVER-IP-OR-HOSTNAME
+    com.cisco.oss.foundation.directory.server.port=SERVER-PORT
 
 
 
@@ -120,14 +120,14 @@ C. A third way is to use the configuration features of Service Directory API to 
 
 
     ServiceDirectory.getServiceDirectoryConfig().setProperty(
-        DirectoryServiceClient.SD_API_SD_SERVER_FQDN_PROPERTY, "SERVER-IP-OR-HOSTNAME");
+        DirectoryServiceRestfulClient.SD_API_SD_SERVER_FQDN_PROPERTY, "SERVER-IP-OR-HOSTNAME");
     ServiceDirectory.getServiceDirectoryConfig().setProperty(
-        DirectoryServiceClient.SD_API_SD_SERVER_PORT_PROPERTY, SERVER-PORT);
+        DirectoryServiceRestfulClient.SD_API_SD_SERVER_PORT_PROPERTY, SERVER-PORT);
 
 
 The only real advantage of this approach is that your application will now control where the values for SERVER-IP-OR-HOSTNAME and SERVER-PORT come from (i.e. your own property definitions).
 
-Note: A static `shutdown()` method is provide for the `ServiceDirectory` class. If `ServiceDirectory.shutdown()` is called, the SD API will be completely shut down. A user application needs to restart the JVM to reload the `ServiceDirectory` class.
+Note: A static `shutdown()` method is provided for the `ServiceDirectory` class. If `ServiceDirectory.shutdown()` is called, the SD API will be completely shut down. A user application needs to restart the JVM to reload the `ServiceDirectory` class.
 
 
 
