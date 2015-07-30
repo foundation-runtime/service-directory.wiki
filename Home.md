@@ -127,7 +127,7 @@ C. A third way is to use the configuration features of Service Directory API to 
 
 The only real advantage of this approach is that your application will now control where the values for SERVER-IP-OR-HOSTNAME and SERVER-PORT come from (i.e. your own property definitions).
 
-Note: A static `shutdown()` method is provided for the `ServiceDirectory` class. If `ServiceDirectory.shutdown()` is called, the SD API will be completely shut down. A user application needs to restart the JVM to reload the `ServiceDirectory` class.
+Note: A static `shutdown()` method is provided for the `ServiceDirectory` class. If `ServiceDirectory.shutdown()` is called, the SD API will be completely shut down. `ServiceDirectory` is reusable after the `ServiceDirectory.reset()` is called.
 
 
 
