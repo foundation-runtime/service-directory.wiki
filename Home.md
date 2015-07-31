@@ -233,68 +233,66 @@ Note: A static `shutdown()` method is provided for the `ServiceDirectory` class.
     List<ServiceInstance> queryedServiceInstances = lookupManager.queryInstances(serviceName, query);    
 
 #### 3. Service Change Callback
-    private  sdCallback = new NotificationHandler () {
+    // A ServiceInstanceChangeListener interface is provided, and user needs to implement the
+    // onChange method. Example debug messages are provided as examples.
+    private ServiceInstanceChangeListener sdCallback = new ServiceInstanceChangeListener () {
         
+        public void onChange(ChangeType type, InstanceChange<ServiceInstance> change) {
+
+        switch (type) {
+        // An instance is deleted
+        case REMOVE:
+            LOGGER.debug("Service instance {} has been removed from cache",
+                    change.from);
+            break;
+        // A new instance is added
+        case ADD:
+            LOGGER.debug("Service instance {} has been added to cache.",
+                    change.to);
+            break;
+        // There is a status change for the instance UP->DOWN or DOWN->UP
+        case STATUS:
+            LOGGER.debug(
+                    "Service instance {} has changed Status from {} to {}",
+                    change.from.getAddress(), change.from.getStatus(),
+                    change.to.getStatus());
+            break;
+        // There is a URI change 
+        case URL:
+            LOGGER.debug(
+                    "Service instance {} has changed URL from {} to {}",
+                    change.from.getAddress(), change.from.getUri(),
+                    change.to.getUri());
+            break;
+        // There is meta data change
+        case META:
+            Map<String, String> map = new HashMap<String, String>();
+            map.putAll(change.to.getMetadata());
+            LOGGER.debug(
+                    "Service instance {} has changed Metadata from {} to {}",
+                    change.from.getAddress(), change.from.getMetadata(),
+                    map);
+            break;
+        default:
+            break;
+        }
     };
     
     public void addNotify() throws ServiceException {
-        // Add callback 
+        // Add callback to the lookupManager
         LookupManager lookupManager = ServiceDirectory.getLookupManager();
-        lookupManager.addNotificationHandler(serviceName, sdCallback);  
+        lookupManager.addInstanceChangeListener(serviceName, sdCallback);  
     }
  
 
-#### 4. Using the Unit Test framework
+#### 4. Tuning the parameters
 
+The service instance change notification is based on polling mechanism. SD API periodically sends polling requests to the server for any instance changes. The default polling interval is 1s so that any service instance change can be notified timely. The client cache also acts as the service instance change listener, which is updated when there is any service instance change. SD API provides parameters to allow application to turn off the polling or adjust the polling interval. 
 
-the application can cause the API to use an alternate manager factory implementation, , before otherwise using the API. This will force the API to use an in-memory registration facility. It is also possible for the application's unit tests to extend the default test manager (or provide a wholly different test manager).
-
-The API includes some hooks for unit testing. The basic notion is to cause the SD API use an internal _test manager_ which combines the responsibilities of both the `RegistrationManager` and `LookupManager` interfaces. To do this, a `DefaultTestServiceDirectoryManager` class is included in the API. This is the default returned by the alternate manager factory implementation `TestServiceDirectoryManagerFactory`. When the SD API is configured to use the alternate factory, with `DefaultTestServiceDirectoryManager`, the  the following happens:
-
-* the default client manager, responsible for all communications with a real Directory Server, will be bypassed;
-* the internal cache, normally subservient only to the `LookupManager` implementation (and updated by the client manager and its helper classes), will be exposed internally for direct manipulation by the `RegistrationManager` implementation.
-
-`DefaultTestServiceDirectoryManager` may be extended (requiring injection of the specific subclass into the `TestServiceDirectoryManagerFactory`), to mixin customized test behaviors required for the project under test.
-
-Example usages of the unit test features are described below.
-
-##### Out-of-the-box unit test example
-
-The SD Client API uses a factory class (implementation of {{ServiceDirectoryManagerFactory}}) to initialize its implementation, and make available references to the classes which implement the key interfaces used by client code. So using the unit test support merely requires using a different factory implementation.
-
-One is provided for you. `TestServiceDirectoryManagerFactory` will construct and initialize `DefaultTestServiceDirectoryManager`, providing an out-of-the-box unit test capability for you. The example below shows how to use this.
-
-
-    // (re)initialize the unit test framework using the TestServiceDirectoryManagerFactory.    
-    ServiceDirectory.reinitServiceDirectoryManagerFactory(new TestServiceDirectoryManagerFactory());    
-
-    // Set some configuration properties for testing - e.g. use a shorter cache sync interval    
+    // Set polling interval
     ServiceDirectory.getServiceDirectoryConfig().setProperty(    
-        "cache.sync.interval", "1");    
+        DirectoryLookupService.SD_API_POLLING_DELAY_PROPERTY, 10);    
 
-    // Perform registration    
-    RegistrationManager registrationManager = ServiceDirectory.getRegistrationManager();    
-    // Register some service, omitted    
-
-    // Perform lookup
-    LookupManager lookupManager = ServiceDirectory.getLookupManager();    
-    // Look up some service, omitted    
-
-
-Each time you call `ServiceDirectory.reinitServiceDirectoryManagerFactory(...)`, the any currently in use client API implementation classes will be released, and a new `DefaultTestServiceDirectoryManager` constructed and initialized. This allows episodic, clean, unit tests.
-
-
-##### Customized unit test example
-
-For more elaborate unit tests, you may want an instrumented manager.
-
-This is possible by extending `DefaultTestServiceDirectoryManager`. E.g. you might want to override provided methods to inject your logging/instrumentation (but still using the provided methods of `DefaultTestServiceDirecoryManager` for the basic unit test behavior). You might also want to provide extra methods to return references to, say the internal cache, etc. to facilitate test assertions.
-
-Either way, you force the use of your enhanced `DefaultTestServiceDirecoryManager` by passing a reference to your constructed instance, to the alternative  constructor of `TestServiceDirectoryManagerFactory`. E.g.
-
-
-    // Create the customized test manager instance (override of DefaultTestServiceDirectoryManager)
-    DefaultServiceDirectoryManager myTestManager = new MyServiceDirectoryTestManager( /* any additional args */ );
-
-    // (re)initialize the unit test framework, forcing TestServiceDirectoryManagerFactory to use your manager
-    ServiceDirectory.reinitServiceDirectoryManagerFactory(new TestServiceDirectoryManagerFactory(myTestManager));
+    // Disable client cache
+    ServiceDirectory.getServiceDirectoryConfig().setProperty(
+         ServiceDirectoryConfig.SD_API_CACHE_ENABLED_PROPERTY, false);
