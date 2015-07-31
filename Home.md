@@ -73,8 +73,6 @@ The OSS v1.x SD API requires setting up a v1.x Directory Server. For a client pr
         <version>1.2.0-0</version>
     </dependency>
 
-SD API V1.1 is compatible with *JDK6* or greater, to support legacy application integration. This version uses no features requiring support from a more modern Java version. The latest stable release of V1.1 is 1.1.0-10. SD API V1.2 is compatible with *JDK7*. 
-
 
 The following Maven repository for the SD snapshot should be put into your own settings.xml file.
 
@@ -144,28 +142,35 @@ Note: A static `shutdown()` method is provided for the `ServiceDirectory` class.
     // IP or the fully qualified host name of the machine which runs the service.    
     String address = "10.10.35.7";    
 
-    // The port of the service.    
-    String port = "8090";    
-
-    // Construct the service instance. serviceName and providerId together uniquely 
-    // identify a service instance. providerId is defined as "address-port".    
+    // Construct the service instance. serviceName and address together uniquely 
+    // identify a service instance.     
     ProvidedServiceInstance instance = new ProvidedServiceInstance(serviceName, 
-                                                             address, port);    
+                                                                      address);    
 
     // Setting the service instance URI. 
     // URI is defined as tcp://address:port for the TCP end point    
     instance.setUri("http://odrm.cisco.net:8090/ndvr/setupsession");    
 
-    // Setting the service instance metadata    
+    // By default, the instance status is DOWN    
+    instance.setStatus(OperationalStatus.UP);  
+  
+    // Setting the service instance metadata. Optional    
     Map<String, String> meta = new HashMap<String, String>();    
     meta.put("version", "2.5.0");    
     meta.put("datacenter", "datacenter1");    
     meta.put("region", "east");    
     instance.setMetadata(meta);    
 
-    // By default, the instance status is DOWN    
-    instance.setStatus(OperationalStatus.UP);    
-
+    // The port of the service. Optional  
+    int port = 8090;   
+    // The TLS port of the service. Optional
+    int tls_port = 8443;
+    // Protocol. Optional
+    String protocol = "http";
+    instance.setPort(port);
+    instance.setTls_port(tls_port);
+    instance.setProtocol(protocol);
+    
     // healthCallback is optional, leave it to be null when registering, 
     // if the service should not be monitored, e.g. the provider is acting as a proxy.
     ServiceInstanceHealth healthCallback = new ServiceInstanceHealth(    
@@ -175,21 +180,28 @@ Note: A static `shutdown()` method is provided for the `ServiceDirectory` class.
         }    
     );    
 
-    registrationManager.registerService(instance, healthCallback);    
+    registrationManager.registerService(instance, healthCallback); 
+    OR    
+    registrationManager.registerService(instance);
 
     // Update the OperationalStatus of the instance to DOWN, 
     // DOWN instance will be removed from lookup.    
     registrationManager.updateServiceOperationalStatus(serviceName, 
-                      instance.getProviderId(), OperationalStatus.DOWN);    
+                      instance.getAddress(), OperationalStatus.DOWN);    
+    
+    // Update the instance URI
+    String uri = "http://odrm.cisco.net:8090/ndvr/setupsessionnew";
+    registrationManager.updateServiceUri(serviceName, 
+                                      instance.getAddress(), uri);    
 
-    // Update the instance: OperationalStatus to UP, and the "version" to "2.5.1"    
-    instance.setStatus(OperationalStatus.UP);    
-    instance.getMetadata().put("version", "2.5.1");    
-    instance.getMetadata().put("datacenter", "dc01");    
-    registrationManager.updateService(instance);    
+    //Update metadata
+    meta.put("solution-node", "odrm");    
+    registrationManager.updateServiceMetadata(serviceName, 
+                                      instance.getAddress(), meta);    
+    
 
     // Unregister the instance.    
-    registrationManager.unregisterService(serviceName, instance.getProviderId());    
+    registrationManager.unregisterService(serviceName, instance.getAddress());    
 
 
 ####2. Service Lookup
@@ -199,14 +211,14 @@ Note: A static `shutdown()` method is provided for the `ServiceDirectory` class.
 
     String serviceName = "odrm-setupsession";    
 
-    // Simple service lookup, an available service instance is returned via Round-Robin
+    // Simple service lookup, an available (only **UP**) service instance is returned via Round-Robin
     // policy from the list of the ServiceInstances    
     ServiceInstance serviceInstance1 = lookupManager.lookupInstance(serviceName);    
 
     // Get service endpoint uri    
     String uri = instance.getUri();    
 
-    // Look up all ServiceInstances of the Service.    
+    // Look up all ServiceInstances (both UP and DOWN) of the Service.    
     List<ServiceInstance> allServiceInstances = lookupManager.getInstances(serviceName);    
 
     // Filtering the ServiceInstance via some query criteria on the metadata. 
@@ -221,19 +233,8 @@ Note: A static `shutdown()` method is provided for the `ServiceDirectory` class.
     List<ServiceInstance> queryedServiceInstances = lookupManager.queryInstances(serviceName, query);    
 
 #### 3. Service Change Callback
-    private NotificationHandler sdCallback = new NotificationHandler () {
-        // when instance is available
-        public void serviceInstanceAvailable(ServiceInstance service) {
-            // add your handler
-        }
-        // when instance is unavailable
-        public void serviceInstanceUnavailable(ServiceInstance service) {
-            // add your handler 
-        }
-        // when there exist metadata changes 
-        public void serviceInstanceChange(ServiceInstance service) {
-            // add your handler
-        }   
+    private  sdCallback = new NotificationHandler () {
+        
     };
     
     public void addNotify() throws ServiceException {
