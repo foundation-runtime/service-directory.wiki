@@ -227,10 +227,10 @@ Note: A static `shutdown()` method is provided for the `ServiceDirectory` class.
                                   .getEqualQueryCriterion("datacenter", "dc01");    
 
     // Returns an available ServiceInstance which matches the query criteria.    
-    ServiceInstance versionedServiceInstance = lookupManager.queryInstance(serviceName, query);    
+    ServiceInstance versionedServiceInstance = lookupManager.queryInstanceByName(serviceName, query);    
 
     // Query all ServiceInstances which match the query criteria.   
-    List<ServiceInstance> queryedServiceInstances = lookupManager.queryInstances(serviceName, query);    
+    List<ServiceInstance> queryedServiceInstances = lookupManager.queryInstancesByName(serviceName, query);    
 
 #### 3. Service Change Callback
     // A ServiceInstanceChangeListener interface is provided, and user needs to implement the
